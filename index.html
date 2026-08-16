@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finanças+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ===================== BARRA LATERAL (desktop) ===================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">$</span>
+        <span id="brand-name">Finanças+</span>
+      </div>
+
+      <button class="btn btn-primary sidebar-add" id="btn-add-sidebar">
+        <span class="ico-plus"></span> Nova transação
+      </button>
+
+      <nav class="nav" id="nav-desktop">
+        <button class="nav-item" data-view="resumo">
+          <span class="ico" data-icon="dashboard"></span><span>Resumo</span>
+        </button>
+        <button class="nav-item" data-view="categorias">
+          <span class="ico" data-icon="tag"></span><span>Categorias</span>
+        </button>
+        <button class="nav-item" data-view="transacoes">
+          <span class="ico" data-icon="receipt"></span><span>Transações</span>
+        </button>
+        <button class="nav-item" data-view="insights">
+          <span class="ico" data-icon="lightbulb"></span><span>Insights</span>
+        </button>
+        <button class="nav-item" data-view="config">
+          <span class="ico" data-icon="settings"></span><span>Configurações</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">Protótipo acadêmico — TCC</div>
+    </aside>
+
+    <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
+    <main class="main">
+      <header class="topbar">
+        <h1 id="topbar-title">Resumo</h1>
+        <p class="topbar-sub"><span id="brand-name-sub">Finanças+</span> · protótipo TCC</p>
+      </header>
+
+      <div class="content" id="content">
+
+        <!-- ---------- TELA: RESUMO ---------- -->
+        <section class="view" id="view-resumo">
+          <div class="grid-3" id="resumo-cards"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Gastos por categoria</h3>
+              <span class="muted-sm">Agosto 2026</span>
+            </div>
+            <div id="resumo-donut"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Orçamento das categorias</h3></div>
+            <div class="budget-grid" id="resumo-orcamentos"></div>
+          </div>
+        </section>
+
+        <!-- ---------- TELA: CATEGORIAS ---------- -->
+        <section class="view hidden" id="view-categorias">
+          <div class="row-between">
+            <p class="muted">Toque em uma categoria para ver o detalhe e o histórico.</p>
+            <button class="btn btn-primary" id="btn-nova-categoria">
+              <span class="ico-plus"></span> Nova categoria
+            </button>
+          </div>
+          <div class="cat-grid" id="categorias-grid"></div>
+        </section>
+
+        <!-- ---------- TELA: DETALHE DE CATEGORIA ---------- -->
+        <section class="view hidden" id="view-categoria-detalhe">
+          <button class="link-back" id="btn-voltar-categorias">
+            <span class="ico" data-icon="arrowLeft"></span> Categorias
+          </button>
+          <div id="categoria-detalhe-conteudo"></div>
+        </section>
+
+        <!-- ---------- TELA: TRANSAÇÕES ---------- -->
+        <section class="view hidden" id="view-transacoes">
+          <div class="card filters">
+            <div class="filter-item">
+              <span class="ico" data-icon="filter"></span>
+              <select id="filtro-categoria"><option value="todas">Todas as categorias</option></select>
+            </div>
+            <div class="filter-item">
+              <select id="filtro-tipo">
+                <option value="todos">Entradas e despesas</option>
+                <option value="entrada">Só entradas</option>
+                <option value="despesa">Só despesas</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <select id="filtro-mes" disabled><option>Agosto 2026</option></select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 id="transacoes-titulo">Histórico</h3></div>
+            <ul class="tx-list" id="transacoes-lista"></ul>
+          </div>
+        </section>
+
+        <!-- ---------- TELA: INSIGHTS ---------- -->
+        <section class="view hidden" id="view-insights">
+          <div class="card">
+            <div class="card-head"><h3>O que seus dados mostram</h3></div>
+            <div class="insight-list" id="insights-lista"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Comparativo mensal</h3><span class="muted-sm">Maio a Agosto</span></div>
+            <div id="grafico-mensal"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Dicas financeiras</h3></div>
+            <div class="tips-list" id="dicas-lista"></div>
+            <p class="muted-sm">Estas dicas são educativas e não substituem orientação financeira profissional.</p>
+          </div>
+        </section>
+
+        <!-- ---------- TELA: CONFIGURAÇÕES ---------- -->
+        <section class="view hidden" id="view-config">
+          <div class="card">
+            <div class="card-head"><h3>Identidade do app</h3></div>
+            <label class="field">
+              <span>Nome exibido</span>
+              <div class="inline-field">
+                <input type="text" id="input-app-name">
+                <button class="btn btn-primary" id="btn-salvar-nome">Salvar</button>
+              </div>
+            </label>
+            <p class="muted-sm">No código, o nome padrão fica centralizado na constante <code>APP_NAME</code>, no topo do arquivo <code>script.js</code>.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Categorias</h3>
+              <button class="btn btn-ghost" id="btn-nova-categoria-config"><span class="ico-plus"></span> Nova</button>
+            </div>
+            <ul class="config-cat-list" id="config-categorias-lista"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Dados do protótipo</h3></div>
+            <p class="muted">Este é um protótipo acadêmico (TCC). Não há integração com bancos, Pix real, cartões ou APIs financeiras — todos os dados são fictícios e ficam salvos apenas neste navegador (localStorage).</p>
+            <button class="btn btn-ghost" id="btn-restaurar-dados">
+              <span class="ico" data-icon="rotate"></span> Restaurar dados de exemplo
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== BOTÃO FLUTUANTE "+" ===================== -->
+  <button class="fab" id="btn-add-fab" aria-label="Adicionar transação">
+    <span class="ico-plus big"></span>
+  </button>
+
+  <!-- ===================== BARRA INFERIOR (mobile) ===================== -->
+  <nav class="bottomnav" id="nav-mobile">
+    <button class="bn-item" data-view="resumo"><span class="ico" data-icon="dashboard"></span><span>Resumo</span></button>
+    <button class="bn-item" data-view="categorias"><span class="ico" data-icon="tag"></span><span>Categorias</span></button>
+    <button class="bn-item" data-view="transacoes"><span class="ico" data-icon="receipt"></span><span>Transações</span></button>
+    <button class="bn-item" data-view="insights"><span class="ico" data-icon="lightbulb"></span><span>Insights</span></button>
+    <button class="bn-item" data-view="config"><span class="ico" data-icon="settings"></span><span>Config.</span></button>
+  </nav>
+
+  <!-- ===================== MODAL: NOVA TRANSAÇÃO ===================== -->
+  <div class="modal-overlay hidden" id="modal-transacao">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>Nova transação</h3>
+        <button class="icon-btn" id="btn-fechar-modal-transacao"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <div class="seg">
+          <button class="seg-btn active" id="tipo-despesa" data-tipo="despesa">Despesa</button>
+          <button class="seg-btn" id="tipo-entrada" data-tipo="entrada">Entrada</button>
+        </div>
+
+        <label class="field">
+          <span>Valor (R$)</span>
+          <input type="text" id="tx-valor" inputmode="decimal" placeholder="0,00">
+        </label>
+
+        <label class="field">
+          <span>Descrição</span>
+          <input type="text" id="tx-descricao" placeholder="Ex.: Almoço">
+        </label>
+
+        <label class="field" id="campo-tx-categoria">
+          <span>Categoria</span>
+          <select id="tx-categoria"></select>
+        </label>
+
+        <label class="field">
+          <span>Data</span>
+          <input type="date" id="tx-data">
+        </label>
+
+        <label class="field">
+          <span>Forma de pagamento</span>
+          <select id="tx-pagamento">
+            <option>Pix</option>
+            <option>Dinheiro</option>
+            <option>Débito</option>
+            <option>Crédito</option>
+            <option>Outro</option>
+          </select>
+        </label>
+
+        <button class="btn btn-primary btn-block" id="btn-confirmar-transacao">Adicionar transação</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: NOVA / EDITAR CATEGORIA ===================== -->
+  <div class="modal-overlay hidden" id="modal-categoria">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="modal-categoria-titulo">Nova categoria</h3>
+        <button class="icon-btn" id="btn-fechar-modal-categoria"><span class="ico" data-icon="x"></span></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="cat-id">
+
+        <label class="field">
+          <span>Nome</span>
+          <input type="text" id="cat-nome" placeholder="Ex.: Pets">
+        </label>
+
+        <span class="field-label">Ícone</span>
+        <div class="icon-grid" id="cat-icone-grid"></div>
+
+        <span class="field-label">Cor</span>
+        <div class="color-grid" id="cat-cor-grid"></div>
+
+        <label class="field">
+          <span>Limite mensal (opcional)</span>
+          <input type="text" id="cat-limite" inputmode="decimal" placeholder="Ex.: 200,00">
+        </label>
+
+        <button class="btn btn-primary btn-block" id="btn-confirmar-categoria">Salvar categoria</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
